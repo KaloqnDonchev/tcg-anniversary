@@ -1,0 +1,13 @@
+node_modules
+dist
+dev-dist
+.vercel
+*.local
+qr.png
+
+# organiser's brief stays local
+*.docx
+~$*
+
+# local tooling
+.claude/settings.local.json

@@ -1,0 +1,1070 @@
+/* ------------------------------------------------------------------
+   Base: neutral "home" theme + layout + components.
+   Per-game colours/materials live in themes.css and only override the
+   custom properties below (plus pip shapes).
+   ------------------------------------------------------------------ */
+
+:root {
+  --font: 'Alegreya', Georgia, 'Times New Roman', serif;
+  --font-sc: 'Alegreya SC', 'Alegreya', Georgia, serif;
+
+  /* neutral home theme: warm ink + candle gold */
+  --bg: #120f0c;
+  --bg-art: radial-gradient(120% 60% at 50% 0%, #241c14 0%, transparent 70%);
+  --ink: #efe6d4;
+  --ink-soft: #b8aa90;
+  --accent: #d8b36a;
+  --accent-2: #f1d79a;
+  --accent-ink: #1b130a;
+  --line: rgb(216 179 106 / 0.3);
+
+  --card-bg: linear-gradient(180deg, #221b14, #1a1510);
+  --card-edge: linear-gradient(160deg, #6b5532, #3a2e1d 40%, #6b5532);
+  --card-ink: var(--ink);
+  --card-ink-soft: var(--ink-soft);
+  --card-num: var(--accent);
+  --stamp: #c0392b;
+  --check-edge: var(--accent);
+
+  --pip-empty: rgb(255 255 255 / 0.1);
+  --pip-edge: rgb(255 255 255 / 0.18);
+
+  --cut: 12px;
+  --chamfer: polygon(
+    var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)
+  );
+
+  --pad: clamp(18px, 5vw, 28px);
+  --bar-h: 132px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg-art), var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.4s var(--ease);
+}
+
+/* paper grain over everything – keeps flat colours from looking "digital" */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: calc(var(--pad) + env(safe-area-inset-top)) var(--pad) var(--pad);
+}
+
+.ornament {
+  width: 64px;
+  height: 10px;
+  flex: none;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  font-family: var(--font-sc);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--accent-ink);
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  clip-path: var(--chamfer);
+  --cut: 8px;
+  cursor: pointer;
+  transition: transform 0.12s var(--ease), filter 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+  filter: brightness(0.92);
+}
+
+.btn-ghost {
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.btn-big {
+  width: 100%;
+  min-height: 60px;
+  font-size: 1.3rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-family: var(--font-sc);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.back-link span {
+  font-size: 1.6em;
+  line-height: 0;
+  transform: translateY(-1px);
+}
+
+/* ---------- home backdrop ---------- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.backdrop-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 45% at 85% 8%, rgb(229 58 12 / 0.16) 0%, transparent 70%),
+    radial-gradient(80% 50% at 10% 30%, rgb(60 80 140 / 0.22) 0%, transparent 70%),
+    linear-gradient(180deg, #0b0c16 0%, #141223 45%, #1a1310 100%);
+}
+
+.cardfall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.backdrop-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(10 9 12 / 0) 0%, rgb(10 9 12 / 0.2) 30%, rgb(14 11 9 / 0.62) 60%, rgb(18 15 12 / 0.9) 100%);
+}
+
+/* wide screens: text sits on the left, so shade from the left instead */
+@media (min-width: 1100px) {
+  .backdrop-shade {
+    background:
+      linear-gradient(90deg, rgb(14 11 9 / 0.78) 0%, rgb(14 11 9 / 0.45) 45%, rgb(14 11 9 / 0.55) 60%, rgb(14 11 9 / 0.2) 100%),
+      linear-gradient(180deg, transparent 70%, rgb(18 15 12 / 0.8) 100%);
+  }
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- home ---------- */
+
+.home {
+  padding-top: calc(clamp(40px, 12vh, 96px) + env(safe-area-inset-top));
+  padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom));
+}
+
+.club-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.club-logo {
+  display: block;
+  width: 58px;
+  height: 58px;
+  flex: none;
+  margin-left: -8px;
+  filter: drop-shadow(0 0 14px rgb(229 58 12 / 0.35));
+}
+
+.club-logo-sm {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  filter: none;
+  opacity: 0.9;
+}
+
+.kicker {
+  margin: 0;
+  font-family: var(--font-sc);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+}
+
+.home-title {
+  margin: 0;
+  font-family: var(--font-sc);
+  font-weight: 800;
+  line-height: 0.82;
+  color: var(--accent);
+  text-shadow:
+    0 1px 0 rgb(0 0 0 / 0.7),
+    0 0 28px rgb(216 179 106 / 0.28);
+}
+
+.home-title-tcg {
+  display: block;
+  font-size: clamp(5.4rem, 30vw, 8.5rem);
+  letter-spacing: 0.02em;
+  /* engraved gold */
+  background: linear-gradient(175deg, #fbe7b4 10%, #d8b36a 45%, #9c7638 70%, #e9c983 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.6));
+  text-shadow: none;
+}
+
+.home-title-ann {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(2.2rem, 11vw, 3.2rem);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.6);
+}
+
+.home-edition {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  font-family: var(--font);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--accent-2);
+}
+
+.home-edition .ornament {
+  width: 44px;
+}
+
+.intro {
+  margin-top: clamp(36px, 8vh, 64px);
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.intro p {
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+
+.intro-lead {
+  font-size: 1.22rem;
+  line-height: 1.45;
+  color: var(--accent-2);
+}
+
+.intro-rule {
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  font-family: var(--font-sc);
+  font-weight: 500;
+  font-size: 1.12rem;
+  letter-spacing: 0.02em;
+  color: var(--accent-2);
+}
+
+.intro-rule-mark {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  color: var(--accent);
+}
+
+.intro-prompt {
+  margin-top: 26px !important;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.game-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* each tile wears its own game's theme (data-game is on the tile) */
+.game-tile {
+  --cut: 14px;
+  display: block;
+  padding: 1px;
+  text-decoration: none;
+  color: var(--card-ink);
+  background: var(--card-edge);
+  clip-path: var(--chamfer);
+  transition: transform 0.15s var(--ease);
+}
+
+.game-tile:active {
+  transform: scale(0.985);
+}
+
+.game-tile-face {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 92px;
+  padding: 18px 20px 14px;
+  background: var(--tile-bg, var(--card-bg));
+  clip-path: var(--chamfer);
+}
+
+.game-tile .game-mark-type {
+  font-size: 1.65rem;
+}
+
+.game-tile .game-mark-img {
+  max-height: 54px;
+  max-width: 72%;
+}
+
+.game-tile-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.game-tile-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sc);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--card-ink-soft);
+}
+
+.game-tile-arrow {
+  font-size: 1.8em;
+  line-height: 0;
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.home-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 40px;
+  font-family: var(--font-sc);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+}
+
+/* ---------- game mark (logo or typeset name) ---------- */
+
+.game-mark-img {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+
+.game-mark-type {
+  display: block;
+  font-family: var(--mark-font, var(--font-sc));
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: var(--mark-tracking, 0.02em);
+  text-transform: var(--mark-case, none);
+  color: var(--mark-color, var(--accent));
+}
+
+/* ---------- missions screen ---------- */
+
+.game-screen {
+  padding-bottom: calc(var(--bar-h) + 40px + env(safe-area-inset-bottom));
+}
+
+.game-head {
+  margin-bottom: 18px;
+}
+
+.game-head-mark {
+  margin: 18px 0 6px;
+  text-align: center;
+}
+
+.game-head-mark .game-mark-type {
+  font-size: clamp(2.3rem, 11vw, 3.1rem);
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.5);
+}
+
+.game-head-mark .game-mark-img {
+  max-height: 110px;
+  max-width: 82%;
+  margin: 0 auto;
+}
+
+.mission-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mission {
+  position: relative;
+  padding: 1px;
+  background: var(--card-edge);
+  clip-path: var(--chamfer);
+  transition: filter 0.3s var(--ease);
+}
+
+.mission:has(.mission-hit:focus-visible) {
+  background: var(--accent);
+}
+
+.mission-hit {
+  display: grid;
+  grid-template-columns: 34px 1fr 34px;
+  gap: 12px;
+  width: 100%;
+  min-height: 96px;
+  padding: 16px 14px 18px 12px;
+  border: 0;
+  text-align: left;
+  color: var(--card-ink);
+  background: var(--card-bg);
+  clip-path: var(--chamfer);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: padding-bottom 0.3s var(--ease);
+}
+
+/* room for the stamp so it never sits on the mission text */
+.mission.is-done .mission-hit {
+  padding-bottom: 58px;
+}
+
+.mission-hit:focus-visible {
+  outline: none;
+}
+
+.mission-num {
+  padding-top: 2px;
+  font-family: var(--font-sc);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--card-num);
+}
+
+.mission-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mission-title {
+  font-family: var(--font-sc);
+  font-weight: 800;
+  font-size: 1.14rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.mission-text {
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--card-ink-soft);
+  text-wrap: pretty;
+}
+
+.mission-check {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: 1px;
+  border: 1.5px solid var(--check-edge);
+  border-radius: 3px;
+  transform: rotate(45deg) scale(0.82);
+  transition: background 0.2s var(--ease), border-color 0.2s;
+}
+
+.mission-check svg {
+  width: 20px;
+  height: 20px;
+  transform: rotate(-45deg);
+  fill: none;
+  stroke: var(--accent-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.3s var(--ease) 0.05s;
+}
+
+.mission.is-done .mission-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.mission.is-done .mission-check svg {
+  stroke-dashoffset: 0;
+}
+
+.mission.is-done .mission-text,
+.mission.is-done .mission-title {
+  opacity: 0.62;
+}
+
+.mission-stamp {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  padding: 3px 10px 2px;
+  border: 2.5px double var(--stamp);
+  border-radius: 3px;
+  font-family: var(--font-sc);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stamp);
+  mix-blend-mode: var(--stamp-blend, screen);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.mission-confirm {
+  position: absolute;
+  inset: 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  font-family: var(--font-sc);
+  font-weight: 500;
+  font-size: 1.1rem;
+  text-align: center;
+  color: var(--ink);
+  background: rgb(8 7 6 / 0.9);
+  clip-path: var(--chamfer);
+}
+
+.mission-confirm-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.reset-link {
+  display: block;
+  margin: 28px auto 0;
+  padding: 10px;
+  border: 0;
+  background: none;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+/* ---------- energy bar ---------- */
+
+.energy {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 26px var(--pad) calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent 0, var(--bg) 26px);
+}
+
+.energy-status {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.energy-count {
+  font-family: var(--font-sc);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.energy-hint {
+  font-style: italic;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.energy-hint.is-ready {
+  font-style: normal;
+  font-family: var(--font-sc);
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.energy-segments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.segment {
+  --cut: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+
+.segment-face {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 48px;
+  background: var(--segment-bg, rgb(255 255 255 / 0.05));
+  box-shadow: inset 0 0 0 1px var(--line);
+  clip-path: var(--chamfer);
+  transition: background 0.3s var(--ease);
+}
+
+.segment-label {
+  font-family: var(--font-sc);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.segment.is-ready {
+  color: var(--accent);
+  animation: segment-pulse 1.6s ease-in-out infinite;
+}
+
+.segment.is-ready .segment-face {
+  background: var(--segment-ready-bg, rgb(255 255 255 / 0.12));
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.segment.is-claimed .segment-face {
+  opacity: 0.75;
+}
+
+.segment-tick {
+  color: var(--accent);
+}
+
+@keyframes segment-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+    transform: translateY(0);
+  }
+  50% {
+    filter: drop-shadow(0 0 10px var(--accent));
+    transform: translateY(-2px);
+  }
+}
+
+/* ---------- pips (shapes/colours per game in themes.css) ---------- */
+
+.pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pip {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: var(--pip-empty);
+  box-shadow: inset 0 0 0 1px var(--pip-edge);
+  border-radius: 50%;
+  transition:
+    background 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    transform 0.45s var(--ease);
+}
+
+.pip.on {
+  background: var(--accent);
+  box-shadow: 0 0 8px rgb(255 255 255 / 0.15);
+}
+
+.pips-mini {
+  gap: 4px;
+}
+
+.pips-mini .pip {
+  width: 10px;
+  height: 10px;
+}
+
+/* ---------- reward ---------- */
+
+.reward {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  min-height: 100dvh;
+  padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom));
+  perspective: 900px;
+}
+
+.reward-card {
+  --cut: 18px;
+  position: relative;
+  z-index: 3;
+  padding: 34px 24px 30px;
+  text-align: center;
+  color: var(--card-ink);
+  background: var(--card-bg);
+  clip-path: var(--chamfer);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* inner engraved frame line */
+.reward-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--line);
+  clip-path: var(--chamfer);
+  --cut: 13px;
+  pointer-events: none;
+}
+
+.reward-mark.game-mark-type {
+  font-size: 1.2rem;
+  opacity: 0.85;
+}
+
+.reward-mark.game-mark-img {
+  max-height: 46px;
+  max-width: 60%;
+  margin: 0 auto;
+}
+
+.reward-eyebrow {
+  margin: 14px 0 0;
+  font-family: var(--font-sc);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.3em;
+  color: var(--card-ink-soft);
+}
+
+.reward-numeral {
+  margin: 4px 0 -6px;
+  font-family: var(--font-sc);
+  font-weight: 800;
+  font-size: 7rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.reward-title {
+  margin: 10px 0 0;
+  font-family: var(--font-sc);
+  font-weight: 800;
+  font-size: clamp(1.7rem, 8vw, 2.2rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.reward-orn {
+  width: 120px;
+  height: 12px;
+  margin: 18px auto;
+  display: block;
+}
+
+.reward-text {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--card-ink);
+  text-wrap: pretty;
+}
+
+.reward-call {
+  margin: 20px 0 0;
+  font-family: var(--font-sc);
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--accent);
+  text-wrap: balance;
+}
+
+/* holographic foil sweep on the final title */
+.foil {
+  background: linear-gradient(
+    110deg,
+    var(--accent) 0%,
+    var(--accent-2) 30%,
+    #fff 42%,
+    var(--foil-hue, #9fe3ff) 50%,
+    var(--accent-2) 60%,
+    var(--accent) 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil 4.5s linear infinite;
+}
+
+@keyframes foil {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -160% 0;
+  }
+}
+
+.reward-actions {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.reward-claimed {
+  margin: 0;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* ---------- larger screens ----------
+   The event is phone-first, but a laptop/desktop should get a real layout,
+   not a phone column floating in the middle. */
+
+@media (min-width: 760px) {
+  .page {
+    max-width: 44rem;
+    padding-inline: 40px;
+  }
+
+  .game-screen {
+    max-width: 62rem;
+  }
+
+  .mission-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* full-bleed fade, content kept to a readable width */
+  .energy {
+    max-width: none;
+    padding-inline: max(40px, calc((100% - 46rem) / 2));
+  }
+
+  .segment-face {
+    height: 54px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .page {
+    max-width: 78rem;
+    padding-inline: 56px;
+  }
+
+  /* home: title + intro on the left, game picker on the right */
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    column-gap: clamp(56px, 7vw, 120px);
+    align-items: start;
+    min-height: 100dvh;
+    padding-top: clamp(64px, 11vh, 128px);
+  }
+
+  .home-head,
+  .intro {
+    grid-column: 1;
+  }
+
+  .intro {
+    max-width: 36rem;
+    margin-top: 48px;
+    font-size: 1.15rem;
+  }
+
+  .game-list {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 56px;
+    margin-top: 0;
+    gap: 14px;
+  }
+
+  .home-foot {
+    grid-column: 1 / -1;
+    align-self: end;
+    margin-top: 64px;
+  }
+
+  .home-title-tcg {
+    font-size: clamp(8.5rem, 12vw, 11.5rem);
+  }
+
+  .home-title-ann {
+    font-size: clamp(3.2rem, 4.6vw, 4.2rem);
+  }
+
+  .game-tile-face {
+    min-height: 104px;
+    padding: 22px 26px 16px;
+  }
+
+  .game-tile .game-mark-type {
+    font-size: 1.9rem;
+  }
+
+  /* missions: the 9 missions as a 3×3 spread */
+  .game-screen {
+    max-width: 78rem;
+  }
+
+  .mission-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .mission-list > li {
+    display: flex;
+  }
+
+  .mission {
+    flex: 1;
+    display: flex;
+  }
+
+  .mission-hit {
+    min-height: 100%;
+    align-content: start;
+  }
+
+  .game-head {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+
+  .game-head-mark {
+    margin: 0;
+  }
+
+  .reward {
+    max-width: 44rem;
+  }
+
+  .reward-card {
+    padding: 48px 64px 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segment.is-ready,
+  .foil {
+    animation: none;
+  }
+  .segment.is-ready {
+    filter: drop-shadow(0 0 8px var(--accent));
+  }
+}

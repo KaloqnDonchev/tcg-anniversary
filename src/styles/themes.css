@@ -1,0 +1,197 @@
+/* ------------------------------------------------------------------
+   Per-game themes. Applied via [data-game] on <html> (game screens)
+   or on a single home tile. Only custom properties + pip shapes here.
+   ------------------------------------------------------------------ */
+
+/* ===== Magic: the Gathering — old leather, bronze, mana ===== */
+[data-game='mtg'] {
+  --bg: #15110d;
+  --bg-art:
+    radial-gradient(90% 50% at 50% -5%, #3a2a1a 0%, transparent 70%),
+    radial-gradient(60% 40% at 100% 100%, #241a10 0%, transparent 70%);
+  --ink: #ecdfc4;
+  --ink-soft: #b5a283;
+  --accent: #c99a5b;
+  --accent-2: #ecc98f;
+  --accent-ink: #1c1208;
+  --line: rgb(201 154 91 / 0.3);
+  --card-bg: linear-gradient(180deg, #2c2219 0%, #211912 100%);
+  --card-edge: linear-gradient(150deg, #a07a45, #4a3820 35%, #2e2315 60%, #a07a45);
+  --card-ink: #efe3c9;
+  --card-ink-soft: #c2ae8c;
+  --stamp: #d14b36;
+  --mark-tracking: 0.01em;
+  --foil-hue: #ffd9a0;
+}
+
+/* five mana colours, cycling */
+[data-game='mtg'] .pip.on { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.5), 0 0 6px rgb(255 230 190 / 0.25); }
+[data-game='mtg'] .pip.on:is(.c0, .c5) { background: radial-gradient(circle at 35% 30%, #fffbe6, #e9e1b8); }
+[data-game='mtg'] .pip.on:is(.c1, .c6) { background: radial-gradient(circle at 35% 30%, #a9d6f5, #1f6fb2); }
+[data-game='mtg'] .pip.on:is(.c2, .c7) { background: radial-gradient(circle at 35% 30%, #a99d93, #2b231e); }
+[data-game='mtg'] .pip.on:is(.c3, .c8) { background: radial-gradient(circle at 35% 30%, #f7a98a, #c63a2a); }
+[data-game='mtg'] .pip.on.c4 { background: radial-gradient(circle at 35% 30%, #a9dcb0, #23794a); }
+
+/* ===== Flesh and Blood — black steel, blood red, pitch strips ===== */
+[data-game='fab'] {
+  --bg: #0d0b0b;
+  --bg-art:
+    radial-gradient(100% 45% at 50% -8%, #4a0d12 0%, transparent 72%),
+    linear-gradient(180deg, transparent 60%, #160a0a 100%);
+  --ink: #f2e9e4;
+  --ink-soft: #b9a8a2;
+  --accent: #d4202f;
+  --accent-2: #f0505b;
+  --accent-ink: #fff4f2;
+  --line: rgb(212 32 47 / 0.32);
+  --card-bg: linear-gradient(180deg, #1c1616 0%, #141010 100%);
+  --card-edge: linear-gradient(160deg, #8b8b8f, #2d2b2c 30%, #6a1018 70%, #8b8b8f);
+  --card-ink: #f4ebe6;
+  --card-ink-soft: #bcaaa3;
+  --card-num: #d4202f;
+  --stamp: #e23140;
+  --mark-case: uppercase;
+  --mark-tracking: 0.08em;
+  --mark-color: #f2e9e4;
+  --foil-hue: #ffb0b0;
+}
+
+[data-game='fab'] .pip {
+  width: 9px;
+  height: 24px;
+  border-radius: 1px;
+  transform: skewX(-12deg);
+}
+[data-game='fab'] .pips-mini .pip { width: 6px; height: 13px; }
+/* pitch 1 / 2 / 3 → reward I / II / III */
+[data-game='fab'] .pip.on:is(.c0, .c1, .c2) { background: linear-gradient(180deg, #ff5a5a, #b3121f); }
+[data-game='fab'] .pip.on:is(.c3, .c4, .c5) { background: linear-gradient(180deg, #ffe066, #d49a00); }
+[data-game='fab'] .pip.on:is(.c6, .c7, .c8) { background: linear-gradient(180deg, #6fb2ff, #1f5fbf); }
+
+/* ===== One Piece — night sea, wanted-poster paper, DON!! cards ===== */
+[data-game='onepiece'] {
+  --bg: #0a1d30;
+  --bg-art:
+    radial-gradient(110% 50% at 50% -10%, #1b4a72 0%, transparent 70%),
+    repeating-radial-gradient(ellipse 140% 40% at 50% 120%, transparent 0 22px, rgb(255 255 255 / 0.025) 22px 23px);
+  --ink: #f3ead6;
+  --ink-soft: #a9bccd;
+  --accent: #e8b23a;
+  --accent-2: #ffd77a;
+  --accent-ink: #2a1a06;
+  --line: rgb(232 178 58 / 0.3);
+  /* light parchment cards on a dark sea */
+  --card-bg:
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgb(120 80 30 / 0.22) 100%),
+    linear-gradient(180deg, #f1e4c6 0%, #e6d3a9 100%);
+  --card-edge: linear-gradient(160deg, #6b4a24, #3d2a14);
+  --card-ink: #2b1c10;
+  --card-ink-soft: #5b4330;
+  --card-num: #b0261c;
+  --check-edge: #7a5a36;
+  --stamp: #b0261c;
+  --stamp-blend: multiply;
+  --mark-case: uppercase;
+  --mark-tracking: 0.06em;
+  --mark-color: #ffd77a;
+  --foil-hue: #9fe3ff;
+}
+[data-game='onepiece'] .mission.is-done .mission-check svg { stroke: #2a1a06; }
+
+[data-game='onepiece'] .pip {
+  width: 15px;
+  height: 21px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.08) 0 3px, transparent 3px 6px),
+    #4a1a1a;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+[data-game='onepiece'] .pips-mini .pip { width: 8px; height: 11px; }
+[data-game='onepiece'] .pip.on {
+  transform: rotateY(180deg);
+  background: linear-gradient(160deg, #ffe7a0, #e8b23a 55%, #b9821c);
+  box-shadow: inset 0 0 0 1px rgb(80 50 10 / 0.6), 0 0 8px rgb(255 215 122 / 0.35);
+}
+/* home tile keeps the paper look, game screen keeps the sea */
+.game-tile[data-game='onepiece'] { --tile-bg: var(--card-bg); --mark-color: #b0261c; --accent: #b0261c; }
+/* on paper, empty DON!! must read as empty: faint ink outline, not a solid card back */
+.game-tile[data-game='onepiece'] .pip {
+  background: rgb(91 67 48 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(91 67 48 / 0.35);
+}
+.game-tile[data-game='onepiece'] .pip.on {
+  background: linear-gradient(160deg, #f6c84f, #d99a1e 55%, #9a6410);
+  box-shadow: inset 0 0 0 1px rgb(80 45 5 / 0.75);
+}
+
+/* ===== Disney Lorcana — indigo night, gold ink, lore ===== */
+[data-game='lorcana'] {
+  --bg: #12102e;
+  --bg-art:
+    radial-gradient(90% 45% at 50% -5%, #3b2f7a 0%, transparent 70%),
+    radial-gradient(40% 30% at 85% 30%, rgb(217 168 69 / 0.12) 0%, transparent 70%),
+    radial-gradient(30% 25% at 10% 70%, rgb(140 110 255 / 0.12) 0%, transparent 70%);
+  --ink: #f4eddb;
+  --ink-soft: #b3add3;
+  --accent: #dcae4f;
+  --accent-2: #f6d98e;
+  --accent-ink: #1d1636;
+  --line: rgb(220 174 79 / 0.32);
+  --card-bg: linear-gradient(180deg, #221e52 0%, #1a1742 100%);
+  --card-edge: linear-gradient(150deg, #f6d98e, #8c6a22 30%, #3c3070 55%, #dcae4f);
+  --card-ink: #f6efdd;
+  --card-ink-soft: #c2bce0;
+  --stamp: #f6d98e;
+  --mark-tracking: 0.03em;
+  --foil-hue: #c8b4ff;
+}
+
+[data-game='lorcana'] .pip {
+  width: 17px;
+  height: 19px;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: rgb(220 174 79 / 0.16);
+}
+[data-game='lorcana'] .pips-mini .pip { width: 10px; height: 11px; }
+[data-game='lorcana'] .pip.on {
+  background: radial-gradient(circle at 40% 30%, #fff4cf, #dcae4f 55%, #9a7321);
+}
+
+/* ===== Riftbound — hextech: deep teal, gold trim, runes ===== */
+[data-game='riftbound'] {
+  --bg: #061620;
+  --bg-art:
+    radial-gradient(100% 45% at 50% -8%, #0f4256 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48' viewBox='0 0 56 48'%3E%3Cpath d='M14 0 L42 0 L56 24 L42 48 L14 48 L0 24 Z' fill='none' stroke='%2346c8d0' stroke-opacity='.06'/%3E%3C/svg%3E");
+  --ink: #e6f2f5;
+  --ink-soft: #94b4be;
+  --accent: #45d3d8;
+  --accent-2: #9df0f2;
+  --accent-ink: #04161d;
+  --line: rgb(200 170 110 / 0.35);
+  --card-bg: linear-gradient(180deg, #0c2431 0%, #091b25 100%);
+  --card-edge: linear-gradient(150deg, #c8aa6e, #5b4a2a 30%, #0f3442 60%, #c8aa6e);
+  --card-ink: #e9f4f6;
+  --card-ink-soft: #9fbcc5;
+  --card-num: #c8aa6e;
+  --stamp: #45d3d8;
+  --mark-case: uppercase;
+  --mark-tracking: 0.12em;
+  --mark-color: #c8aa6e;
+  --foil-hue: #c8aa6e;
+}
+
+[data-game='riftbound'] .pip {
+  width: 13px;
+  height: 13px;
+  margin: 0 2px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+[data-game='riftbound'] .pips-mini .pip { width: 8px; height: 8px; margin: 0 1px; }
+[data-game='riftbound'] .pip.on {
+  background: linear-gradient(135deg, #d4fbfc, #45d3d8 60%, #148a91);
+  box-shadow: 0 0 10px rgb(69 211 216 / 0.7), inset 0 0 0 1px #c8aa6e;
+}
